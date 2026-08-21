@@ -1,3 +1,100 @@
+-- Queries — INNER JOIN:
+--- enrollments showing full name, course title, & completion percentage:
+select
+    s.name as student_name,
+    c.title as course_title,
+    e.completion_percentage
+from enrollments e
+inner join students s on e.student_id = s.id
+inner join courses c on e.course_id = c.id;
+
+--- name & email of students who passed at least one course, & title of the course they passed:
+select 
+    s.name as student_name,
+    s.email as student_email,
+    c.title as course_title
+from enrollments e
+inner join students s on e.student_id = s.id
+inner join courses c on e.course_id = c.id
+WHERE e.passed = true;
+
+--- average completion percentage per instructor, highest to lowest:
+select
+    c.instructor_name,
+    avg(e.completion_percentage) as average_completion
+from enrollments e
+inner join courses c on e.course_id = c.id
+group by c.instructor_name
+order by average_completion desc;
+
+
+-- Queries — LEFT JOIN:
+--- students with no enrollments:
+select
+    s.name as student_name,
+    s.email as student_email
+from students s
+left join enrollments e on s.id = e.student_id
+where e.student_id is null;
+
+--- courses with no enrollments:
+select
+    c.title as course_title
+from courses c
+left join enrollments e on c.id = e.course_id
+where e.course_id is null;
+
+
+-- Queries — Aggregation across tables:
+--- students enrolled in more than one course & count of courses:
+select
+    s.name as student_name,
+    count(e.course_id) as course_count
+from students s
+inner join enrollments e on s.id = e.student_id
+group by s.name
+having count(e.course_id) > 1;
+
+--- revenue per category using monthly_fee from courses table:
+select
+    c.category,
+    sum(c.monthly_fee) as total_revenue
+from courses c
+inner join enrollments e on c.id = e.course_id
+group by c.category;
+
+--- instructor & the number of students enrolled in their courses:
+select
+    c.instructor_name,
+    count(e.student_id) as student_count
+from courses c
+inner join enrollments e on c.id = e.course_id
+group by c.instructor_name;
+
+
+-- Queries — Data integrity:
+--- enrollments where the student_id does not match any student:
+select
+    e.id as enrollment_id,
+    e.student_id,
+    s.name as student_name
+from enrollments e
+left join students s on e.student_id = s.id
+where s.id is null;
+
+--- enrollments where the course_id does not match any course:
+select
+    e.id as enrollment_id,
+    e.course_id,
+    c.title as course_title
+from enrollments e
+left join courses c on e.course_id = c.id
+where c.id is null;
+
+
+-------- EduTrack Data Audit #1 below this line, audit #2 ^^^ above ^^^ --------
+
+
 -- reading and filtering
 --- student name, email, and completion percentage for enrollments of 'Intro to Python' course:
 select
