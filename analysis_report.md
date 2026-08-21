@@ -1,4 +1,114 @@
-# EduTrack Data Audit
+# EduTrack Data Audit #2 — Related Tables
+
+## Entity-Relationship Diagram:
+
+[Open File](diagram.png)
+
+## Queries — INNER JOIN:
+
+### List every enrollment showing the student's full name, the course title, and their completion percentage:
+
+| student_name    | course_title           | completion_percentage |
+| --------------- | ---------------------- | --------------------- |
+| Emily Watson    | Intro to Python        | 85                    |
+| Emily Watson    | Web Design Basics      | 60                    |
+| Klaus Weber     | Intro to Python        | 92                    |
+| Klaus Weber     | Data Analysis with SQL | 78                    |
+| Lucia Fernandes | Web Design Basics      | 5                     |
+| Lucia Fernandes | Digital Marketing 101  | 3                     |
+| Marco Rossi     | Advanced Python        | 95                    |
+| Marco Rossi     | Intro to Python        | 88                    |
+| Yuki Nakamura   | Data Analysis with SQL | 45                    |
+| Yuki Nakamura   | UI/UX Fundamentals     | 0                     |
+| Pierre Dubois   | UI/UX Fundamentals     | 0                     |
+| Priya Sharma    | Digital Marketing 101  | 70                    |
+| Priya Sharma    | Intro to Python        | 55                    |
+| Pierre Dubois   | Data Analysis with SQL | 20                    |
+| Emily Watson    | Advanced Python        | 40                    |
+| Lucia Fernandes | Advanced Python        | 0                     |
+
+### Show the name and email of students who have passed at least one course, along with the title of the course they passed:
+
+| student_name | student_email                     | course_title           |
+| ------------ | --------------------------------- | ---------------------- |
+| Emily Watson | emily.watson@student.edutrack.com | Intro to Python        |
+| Klaus Weber  | klaus.weber@student.edutrack.com  | Intro to Python        |
+| Klaus Weber  | klaus.weber@student.edutrack.com  | Data Analysis with SQL |
+| Marco Rossi  | marco.rossi@student.edutrack.com  | Advanced Python        |
+| Marco Rossi  | marco.rossi@student.edutrack.com  | Intro to Python        |
+| Priya Sharma | priya.sharma@student.edutrack.com | Digital Marketing 101  |
+
+### Calculate the average completion percentage per instructor, ordered from highest to lowest:
+
+| instructor_name    | average_completion     |
+| ------------------ | ---------------------- |
+| Marta López        | 66.1428571428571429    |
+| Carlos Vega        | 40.0000000000000000    |
+| Lucia Prades       | 36.5000000000000000    |
+| Pending assignment | 0.00000000000000000000 |
+
+
+## Queries — LEFT JOIN (detecting missing data):
+
+### Find all students who have **no enrollments** — they registered on the platform but never signed up for a course:
+
+| student_name  | student_email                      |
+| ------------- | ---------------------------------- |
+| Giulia Romano | giulia.romano@student.edutrack.com |
+
+### Find all courses that have **no enrollments** — they exist in the catalog but no one has signed up:
+
+| course_title    |
+| --------------- |
+| Email Campaigns |
+
+## Queries — Aggregation across tables:
+
+### Count how many courses each student is enrolled in; show only students enrolled in **more than one course**:
+
+| student_name    | course_count |
+| --------------- | ------------ |
+| Pierre Dubois   | 2            |
+| Marco Rossi     | 2            |
+| Priya Sharma    | 2            |
+| Yuki Nakamura   | 2            |
+| Lucia Fernandes | 3            |
+| Emily Watson    | 3            |
+| Klaus Weber     | 2            |
+
+### Calculate total revenue per category using the course price from the `courses` table (`monthly_fee`), not the historical payment in `enrollments`:
+
+| category    | total_revenue |
+| ----------- | ------------- |
+| Marketing   | 59.98         |
+| Programming | 409.93        |
+| Design      | 169.96        |
+| Data        | 179.97        |
+
+### Show each instructor alongside the number of students currently enrolled in their courses:
+
+| instructor_name    | student_count |
+| ------------------ | ------------- |
+| Carlos Vega        | 5             |
+| Pending assignment | 2             |
+| Lucia Prades       | 2             |
+| Marta López        | 7             |
+
+## Queries — Data integrity:
+
+### Check for enrollments where the `student_id` does not match any existing student (orphaned records):
+
+Success. No rows returned
+
+### Check for enrollments where the `course_id` does not match any existing course (orphaned records):
+
+Success. No rows returned
+
+
+<!-- EduTrack Data Audit_v1 below this line, ^^^v2 above^^^ -->
+
+
+# EduTrack Data Audit #1
 
 ## Queries — Reading and Filtering
 
